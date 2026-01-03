@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VernierThai Monitor Setup</title>
+    <style>
+        /* สไตล์แบบฝังเพื่อให้หน้าจอดูสวยงามแม้ไม่มีอินเทอร์เน็ต */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f7f9; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+        }
+        .setup-card { 
+            background: white; 
+            width: 90%; 
+            max-width: 450px; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h2 { color: #2c3e50; margin: 5px 0; }
+        .header p { color: #7f8c8d; font-size: 14px; }
+        
+        .form-group { margin-bottom: 18px; }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #34495e; 
+            font-size: 14px;
+        }
+        select, input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #dcdfe6; 
+            border-radius: 10px; 
+            font-size: 16px; 
+            box-sizing: border-box; 
+            transition: border-color 0.3s;
+        }
+        select:focus, input:focus { 
+            outline: none; 
+            border-color: #3498db; 
+        }
+        
+        .hint { font-size: 12px; color: #95a5a6; margin-top: 5px; }
+        .sensor-msg { color: #e67e22; font-weight: bold; }
+        
+        button { 
+            width: 100%; 
+            padding: 15px; 
+            background-color: #3498db; 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #2980b9; }
+        
+        .footer { 
+            text-align: center; 
+            margin-top: 20px; 
+            font-size: 11px; 
+            color: #bdc3c7; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="setup-card">
+        <div class="header">
+            <span style="font-size: 40px;">🌡️</span>
+            <h2>VernierThai Monitor</h2>
+            <p>ตั้งค่าการเชื่อมต่ออุปกรณ์ (Setup Mode)</p>
+        </div>
+        
+        <form action="/save" method="POST">
+            <div class="form-group">
+                <label>1. เลือก WiFi ที่ต้องการให้เครื่องเชื่อมต่อ:</label>
+                <select name="wifi_ssid">
+                    {% for ssid in wifis %}
+                    <option value="{{ ssid }}" {% if ssid == config.wifi_ssid %}selected{% endif %}>{{ ssid }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>2. รหัสผ่าน WiFi:</label>
+                <input type="password" name="wifi_pass" placeholder="กรอกรหัสผ่าน WiFi">
+            </div>
+
+            <div class="form-group">
+                <label>3. เลือก Sensor (GDX-TMP):</label>
+                <select name="sensor_serial">
+                    {% for sensor in sensors %}
+                    <option value="{{ sensor }}" {% if sensor == config.sensor_serial %}selected{% endif %}>{{ sensor }}</option>
+                    {% endfor %}
+                </select>
+                <div class="hint">หากไม่พบชื่อเซนเซอร์: <span class="sensor-msg">เปิดเซนเซอร์ (ไฟแดง) แล้ว Refresh หน้าเว็บ</span></div>
+            </div>
+
+            <div class="form-group">
+                <label>4. ชื่อสถานที่ติดตั้ง:</label>
+                <input type="text" name="location" value="{{ config.location }}" placeholder="เช่น โรงงาน 1, ห้องแช่เย็น">
+            </div>
+
+            <div class="form-group">
+                <label>5. ความถี่ในการบันทึก (นาที):</label>
+                <input type="number" name="interval" step="0.1" min="0.1" value="{{ config.interval }}">
+                <div class="hint">* ใส่ 0.5 เพื่อบันทึกทุกๆ 30 วินาที</div>
+            </div>
+
+            <button type="submit">💾 บันทึกและเริ่มทำงาน</button>
+        </form>
+        
+        <div class="footer">
+            VernierThai System v1.1 | Powered by Raspberry Pi Zero 2 W
+        </div>
+    </div>
+
+</body>
+</html>
