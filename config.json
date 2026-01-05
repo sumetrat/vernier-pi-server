@@ -1,9 +1,7 @@
 {
-    "wifi_ssid": "wasana2.4G",
-    "wifi_pass": "fe08abad57",
+    "wifi_ssid": "21es_2.4G",
+    "wifi_pass": "0819342121",
     "sensor_serial": "GDX-ACC 0H4008S1",
-    "location": "แอร์ชั้นล่าง",
-    "interval": "1",
-    "new_session_flag": false,
-    "target_sheet_name": "01 Jan 06.36"
+    "location": "สั่นสะเทือน",
+    "interval": "1"
 }

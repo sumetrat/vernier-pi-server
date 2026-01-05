@@ -1,1 +1,16 @@
+# ไฟล์ความลับ (ห้ามหลุด!)
 credentials.json
+client_secret.json
+
+# ไฟล์ขยะและไฟล์ชั่วคราว
+buffer.json
+__pycache__/
+*.pyc
+
+# โฟลเดอร์ Virtual Environment (ถ้ามีอยู่ในนี้)
+env/
+venv/
+.env
+
+# ไฟล์ Config (ถ้าอยากเก็บค่าส่วนตัวไว้ แต่ปกติ config.json เอาขึ้นได้ถ้าไม่มี password)
+# config.json
